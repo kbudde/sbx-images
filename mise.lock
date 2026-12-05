@@ -53,10 +53,6 @@ provenance = "github-attestations"
 version = "1.0.0"
 backend = "aqua:reteps/dockerfmt"
 specifiers = ["latest"]
-unsupported_platforms = [
-    "macos-x64",
-    "windows-x64",
-]
 
 [tools."aqua:reteps/dockerfmt"."platforms.linux-arm64"]
 checksum = "sha256:fb361d10597b998766c72db47c4a70350832860571bb772a8b8cfc780377b7c9"
@@ -329,13 +325,13 @@ backend = "npm:@commitlint/config-conventional"
 specifiers = ["latest"]
 
 [[tools."npm:prettier"]]
-version = "3.10.1"
-aube = { path = ".mise/locks/npm-prettier/3.10.1", digest = "sha256:2d1e8d35e9c42e9df167e305f2f8d5fc6fa8ab982cf1070a7e5148d73b5c5534" }
+version = "3.10.2"
+aube = { path = ".mise/locks/npm-prettier/3.10.2", digest = "sha256:209c0e8400414cc9892572f8300eacebc8f0fb37c406e8e664dc523dc6c240b4" }
 backend = "npm:prettier"
 specifiers = ["latest"]
 
 [[tools."pypi:NVIDIA/SkillSpector"]]
-version = "v2.13.7"
+version = "v2.13.9"
 backend = "pypi:NVIDIA/SkillSpector"
 specifiers = ["latest"]
 
@@ -343,10 +339,10 @@ specifiers = ["latest"]
 python = "3.14"
 
 [[tools."pypi:zizmor"]]
-version = "1.32.0"
+version = "1.33.1"
 backend = "pypi:zizmor"
-specifiers = ["1.32.0"]
-uv = { path = ".mise/locks/pypi-zizmor/1.32.0~b17c3710", digest = "sha256:818441e11d1897cbe7a64f283de5336fc6378365f426ff270b9e97cd835c3b20" }
+specifiers = ["1.33.1"]
+uv = { path = ".mise/locks/pypi-zizmor/1.33.1~b17c3710", digest = "sha256:5e19dc27e689dde995a7306f6c0e46808efccc61b7b572a30fdb831c1b7b77fa" }
 
 [tools."pypi:zizmor".options]
 python = "3.14"
@@ -392,51 +388,51 @@ url = "https://github.com/astral-sh/python-build-standalone/releases/download/20
 provenance = "github-attestations"
 
 [[tools.shellcheck]]
-version = "0.11.0"
+version = "0.12.0"
 backend = "aqua:koalaman/shellcheck"
 specifiers = ["latest"]
 
 [tools.shellcheck."platforms.linux-arm64"]
-checksum = "sha256:12b331c1d2db6b9eb13cfca64306b1b157a86eb69db83023e261eaa7e7c14588"
+checksum = "sha256:ce1d8583a588c1065afc6808ee2d80746d463228323281e625300b3c5df35491"
 checksum_source = "mise-versions"
-url = "https://github.com/koalaman/shellcheck/releases/download/v0.11.0/shellcheck-v0.11.0.linux.aarch64.tar.xz"
-url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/279056934"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.aarch64.tar.xz"
+url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569078"
 
 [tools.shellcheck."platforms.linux-arm64-musl"]
-checksum = "sha256:12b331c1d2db6b9eb13cfca64306b1b157a86eb69db83023e261eaa7e7c14588"
+checksum = "sha256:ce1d8583a588c1065afc6808ee2d80746d463228323281e625300b3c5df35491"
 checksum_source = "mise-versions"
-url = "https://github.com/koalaman/shellcheck/releases/download/v0.11.0/shellcheck-v0.11.0.linux.aarch64.tar.xz"
-url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/279056934"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.aarch64.tar.xz"
+url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569078"
 
 [tools.shellcheck."platforms.linux-x64"]
-checksum = "sha256:8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198"
+checksum = "sha256:28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754"
 checksum_source = "mise-versions"
-url = "https://github.com/koalaman/shellcheck/releases/download/v0.11.0/shellcheck-v0.11.0.linux.x86_64.tar.xz"
-url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/279056942"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz"
+url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569156"
 
 [tools.shellcheck."platforms.linux-x64-musl"]
-checksum = "sha256:8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198"
+checksum = "sha256:28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754"
 checksum_source = "mise-versions"
-url = "https://github.com/koalaman/shellcheck/releases/download/v0.11.0/shellcheck-v0.11.0.linux.x86_64.tar.xz"
-url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/279056942"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz"
+url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569156"
 
 [tools.shellcheck."platforms.macos-arm64"]
-checksum = "sha256:56affdd8de5527894dca6dc3d7e0a99a873b0f004d7aabc30ae407d3f48b0a79"
+checksum = "sha256:4ea9ce683eb2a3350fb87940161b0c2c15e5d98dff3f410860401c9c9664c11a"
 checksum_source = "mise-versions"
-url = "https://github.com/koalaman/shellcheck/releases/download/v0.11.0/shellcheck-v0.11.0.darwin.aarch64.tar.xz"
-url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/279056932"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.darwin.aarch64.tar.xz"
+url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569010"
 
 [tools.shellcheck."platforms.macos-x64"]
-checksum = "sha256:3c89db4edcab7cf1c27bff178882e0f6f27f7afdf54e859fa041fca10febe4c6"
+checksum = "sha256:31b90f7479ff233e612e5a30b8120bd16194bc7453e9dfdbec40328ad791850a"
 checksum_source = "mise-versions"
-url = "https://github.com/koalaman/shellcheck/releases/download/v0.11.0/shellcheck-v0.11.0.darwin.x86_64.tar.xz"
-url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/279056930"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.darwin.x86_64.tar.xz"
+url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569011"
 
 [tools.shellcheck."platforms.windows-x64"]
-checksum = "sha256:8a4e35ab0b331c85d73567b12f2a444df187f483e5079ceffa6bda1faa2e740e"
+checksum = "sha256:42c9b96f4fe8a066c2895af28eb6ddfc95cc90ec17d0b7ddb8ced40237418507"
 checksum_source = "mise-versions"
-url = "https://github.com/koalaman/shellcheck/releases/download/v0.11.0/shellcheck-v0.11.0.zip"
-url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/279056944"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.zip"
+url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569174"
 
 [[tools.shfmt]]
 version = "3.15.0"
@@ -580,50 +576,50 @@ url_api = "https://api.github.com/repos/aquasecurity/trivy/releases/assets/81699
 provenance = "cosign"
 
 [[tools.uv]]
-version = "0.13.11"
+version = "0.13.13"
 backend = "aqua:astral-sh/uv"
 specifiers = ["latest"]
 
 [tools.uv."platforms.linux-arm64"]
-checksum = "sha256:93abb5e26e6230ed38085027eb0bea73304c157d0313607a662bc92dbdd1b64c"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.11/uv-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/818783641"
+checksum = "sha256:0fde2c32458c8679c6abfd391a99a3c313527d777859ac2331aa9882bff0aa9e"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/832743801"
 provenance = "github-attestations"
 
 [tools.uv."platforms.linux-arm64-musl"]
-checksum = "sha256:8df6512348fef63198c105f57bf413bb87b90ecef431663e1ad838906be38929"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.11/uv-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/818783667"
+checksum = "sha256:f6eab0649a3544e687ef5ecacac27130054fbbb53251f9bc97302bd10cd95fbe"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/832743832"
 provenance = "github-attestations"
 
 [tools.uv."platforms.linux-x64"]
-checksum = "sha256:302504ac093f11a479d0618c2ebacd08ebeae16eb396b95a306a303a1a5ae6e3"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.11/uv-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/818783888"
+checksum = "sha256:f5721ccf97321af0b405ca7d615a830a332848e3dfb293bcd93e95c829ab37a9"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/832744071"
 provenance = "github-attestations"
 
 [tools.uv."platforms.linux-x64-musl"]
-checksum = "sha256:f6cdb8acb566d9d6fa1a700ec4ad8de35f2b6a3a8fe20d8f28774a1972ca694f"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.11/uv-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/818783908"
+checksum = "sha256:926d1122d4033fc7ff0d710d65430d98fdb2fad1fd527ee7fb78ad244910a271"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/832744094"
 provenance = "github-attestations"
 
 [tools.uv."platforms.macos-arm64"]
-checksum = "sha256:616883f2325f29ae6788147da00ad262cadd54eae17c8c79c61f848697deefbd"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.11/uv-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/818783610"
+checksum = "sha256:9e859ab62a9ad9a37ad8f33bb6982fd1529f1d6cd166355b77eb30fec703a5e5"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/832743768"
 provenance = "github-attestations"
 
 [tools.uv."platforms.macos-x64"]
-checksum = "sha256:f93134a5a7dd5b7f157e90c7ba1658576f8dabeb30783f24db33d933dae92ac7"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.11/uv-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/818783853"
+checksum = "sha256:3d03adbdd9f943190a6cc21042396d084f5389a2f2fdeea947616ed8f39d90f5"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/832744032"
 provenance = "github-attestations"
 
 [tools.uv."platforms.windows-x64"]
-checksum = "sha256:a3d41202a941be98284f1bd00dd469e9a2450e2207885b1db85b8680ba843b8b"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.11/uv-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/818783871"
+checksum = "sha256:b656d0fee47bfac6d2656743c74131b248aaadcfa7359fa0b0c05b07d8ed576a"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/832744048"
 provenance = "github-attestations"
 
 [[tools.yamllint]]

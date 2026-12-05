@@ -8,7 +8,7 @@ shfmt = "latest"
 "aqua:reteps/dockerfmt" = "latest"
 gitleaks = "latest"
 "markdownlint-cli2" = "latest"
-"pypi:zizmor" = { version = "1.32.0", python = "3.14" }
+"pypi:zizmor" = { version = "1.33.1", python = "3.14" }
 node = "latest"
 "npm:prettier" = "latest"
 "npm:@commitlint/cli" = "latest"
@@ -34,17 +34,17 @@ scripts/discover-kits.sh | while read -r kit; do
   scripts/check-kit.sh "$kit"
 done
 echo "==> hadolint"
-find . -type f -name '*.dockerfile' -print0 | xargs -0 -r hadolint
+find . -path './persisted' -prune -o -type f -name '*.dockerfile' -print0 | xargs -0 -r hadolint
 echo "==> yamllint"
 for kit in $(scripts/discover-kits.sh); do
   yamllint -c .yamllint.yaml "$kit/$kit.yaml"
 done
 echo "==> shellcheck"
-find . -path './.git' -prune -o -path './agent' -prune -o -type f -name '*.sh' -print0 | xargs -0 -r shellcheck
+find . -path './.git' -prune -o -path './agent' -prune -o -path './persisted' -prune -o -type f -name '*.sh' -print0 | xargs -0 -r shellcheck
 echo "==> actionlint"
 actionlint
 echo "==> markdownlint"
-markdownlint-cli2 "**/*.md"
+markdownlint-cli2 "**/*.md" "#persisted"
 '''
 
 [tasks.fmt]
@@ -52,9 +52,9 @@ description = "Format shell scripts, Dockerfiles and text files"
 run = '''
 set -euo pipefail
 echo "==> shfmt"
-find . -path './.git' -prune -o -path './agent' -prune -o -type f -name '*.sh' -print0 | xargs -0 -r shfmt -w
+find . -path './.git' -prune -o -path './agent' -prune -o -path './persisted' -prune -o -type f -name '*.sh' -print0 | xargs -0 -r shfmt -w
 echo "==> dockerfmt"
-find . -path './.git' -prune -o -path './agent' -prune -o -type f -name '*.dockerfile' -print0 | xargs -0 -r dockerfmt --write
+find . -path './.git' -prune -o -path './agent' -prune -o -path './persisted' -prune -o -type f -name '*.dockerfile' -print0 | xargs -0 -r dockerfmt --write
 echo "==> prettier (write)"
 prettier --write .
 '''
@@ -64,9 +64,9 @@ description = "Check formatting without writing"
 run = '''
 set -euo pipefail
 echo "==> shfmt"
-find . -path './.git' -prune -o -path './agent' -prune -o -type f -name '*.sh' -print0 | xargs -0 -r shfmt -d
+find . -path './.git' -prune -o -path './agent' -prune -o -path './persisted' -prune -o -type f -name '*.sh' -print0 | xargs -0 -r shfmt -d
 echo "==> dockerfmt"
-find . -path './.git' -prune -o -path './agent' -prune -o -type f -name '*.dockerfile' -print0 | xargs -0 -r dockerfmt --check
+find . -path './.git' -prune -o -path './agent' -prune -o -path './persisted' -prune -o -type f -name '*.dockerfile' -print0 | xargs -0 -r dockerfmt --check
 echo "==> prettier"
 prettier --check .
 '''
@@ -85,7 +85,7 @@ run = "echo 'All security scans passed'"
 description = "Scan the repository with trivy"
 run = '''
 set -euo pipefail
-trivy fs --severity HIGH,CRITICAL --exit-code 1 --ignore-unfixed .
+trivy fs --severity HIGH,CRITICAL --exit-code 1 --ignore-unfixed --skip-dirs ./persisted .
 '''
 
 [tasks."security:skills"]

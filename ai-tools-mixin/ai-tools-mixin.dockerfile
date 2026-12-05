@@ -2,7 +2,7 @@ FROM docker/sandbox-templates:opencode@sha256:7feb9784bc882dbe014888becb65c23e7f
 ARG SERENA_VERSION
 USER root
 RUN apt-get update && apt-get install -y --no-install-recommends \
-  curl ca-certificates python3 python3-venv nodejs npm \
+    curl ca-certificates python3 python3-venv nodejs npm \
   && rm -rf /var/lib/apt/lists/*
 RUN curl -LsSf https://astral.sh/uv/install.sh -o /tmp/uv-install.sh \
   && sh /tmp/uv-install.sh \

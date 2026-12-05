@@ -4,3 +4,4 @@ node_modules/
 **/*.lock
 zizmor.sarif
 .serena/
+persisted/
