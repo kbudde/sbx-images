@@ -2,6 +2,6 @@
   "name": "mise-npm-install",
   "private": true,
   "dependencies": {
-    "prettier": "3.9.10"
+    "markdownlint-cli2": "0.24.2"
   }
 }
