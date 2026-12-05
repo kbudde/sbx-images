@@ -13,6 +13,7 @@ Kits are discovered automatically: any root directory containing `<dir>/<dir>.ya
 - `skills` — skills/agents mixin for OpenCode
 - `ai-tools-mixin` — AI tooling mixin (serena, archify)
 - `go-mixin` — Go toolchain mixin
+- `mise-mixin` — mise mixin, installs the workspace's tools at sandbox create
 
 ## Prerequisites
 
