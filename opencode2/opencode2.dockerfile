@@ -1,5 +1,5 @@
 # hadolint ignore=DL3007
-FROM docker.io/sbx/opencode-image:latest
+FROM docker.io/sbx/opencode-image:latest@sha256:a8f67d8bc7051cd7e2eb5c971188b57eaf83ca96e66729c4752d0ce20947c376
 ARG OPENCODE_VERSION
 
 USER agent
