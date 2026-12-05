@@ -1,3 +1,1 @@
 shell=bash
-severity=warning
-exclude=SC1090,SC1091,SC2086
