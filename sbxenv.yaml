@@ -1,0 +1,37 @@
+schemaVersion: "1"
+name: workspace
+agent: opencode2
+workspace: ${{ env.fileDir }}/..
+
+kits:
+  - ${{ env.fileDir }}/opencode2/
+  - ${{ env.fileDir }}/ai-tools-mixin/
+  - ${{ env.fileDir }}/go-mixin/
+  - ${{ env.fileDir }}/mise-mixin/
+  - ${{ env.fileDir }}/skills/
+  - docker.io/sbx/playwright:1.61.1
+
+env:
+  MISE_DATA_DIR: /home/kbudde/.local/share/mise
+  MISE_CACHE_DIR: /home/kbudde/.cache/mise
+  UV_CACHE_DIR: /home/kbudde/.cache/uv
+  MISE_TRUSTED_CONFIG_PATHS: /home/kbudde/Projects/sbx-images
+
+additionalWorkspaces: # mount host mise dirs (same absolute paths so baked-in tool paths resolve); install on host
+  - path: /home/kbudde/.local/share/mise/
+    target: /home/kbudde/.local/share/mise
+    readOnly: true
+  - path: /home/kbudde/.cache/mise/
+    target: /home/kbudde/.cache/mise
+    readOnly: true
+  - path: /home/kbudde/.cache/uv/
+    target: /home/kbudde/.cache/uv
+    readOnly: true
+  - path: ${{ env.fileDir }}/persisted/data
+    target: /home/agent/.local/share/opencode
+
+ports:
+  - sandbox: 44444
+    host: 44444
+  - sandbox: 24282
+    host: 24282

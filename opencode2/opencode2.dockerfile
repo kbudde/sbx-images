@@ -9,5 +9,4 @@ RUN curl -fsSL https://opencode.ai/v2/install -o /tmp/opencode-install.sh \
   && rm -f /tmp/opencode-install.sh
 # hadolint ignore=DL3064
 ENV OPENCODE_PASSWORD="localbox"
-COPY start.sh /start.sh
-ENTRYPOINT ["/start.sh"]
+ENTRYPOINT ["opencode2"]

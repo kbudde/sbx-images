@@ -18,6 +18,7 @@ node = "latest"
 yamllint = { version = "1.38.0", python = "3.14" }
 uv = "latest"
 lefthook = "latest"
+python = "3.14"
 
 [env]
 REGISTRY = "docker.io"
@@ -47,7 +48,7 @@ echo "==> markdownlint"
 markdownlint-cli2 "**/*.md" "#persisted"
 '''
 
-[tasks.fmt]
+[tasks.format]
 description = "Format shell scripts, Dockerfiles and text files"
 run = '''
 set -euo pipefail
@@ -61,8 +62,14 @@ prettier --write .
 
 [tasks."fmt-check"]
 description = "Check formatting without writing"
+quiet = true
 run = '''
 set -euo pipefail
+hint() {
+  status=$?
+  [ "$status" -eq 0 ] || echo "Run 'mise format' to fix the issues." >&2
+}
+trap hint EXIT
 echo "==> shfmt"
 find . -path './.git' -prune -o -path './agent' -prune -o -path './persisted' -prune -o -type f -name '*.sh' -print0 | xargs -0 -r shfmt -d
 echo "==> dockerfmt"

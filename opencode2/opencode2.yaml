@@ -5,7 +5,7 @@ kind: workload
 
 args:
   version:
-    default: "2.4.5"
+    default: "2.5.1"
     pattern: '^[0-9]+\.[0-9]+\.[0-9]+$'
     buildArg: OPENCODE_VERSION
   configDir:
@@ -73,6 +73,7 @@ capabilities:
 
         Shell completion scripts (like `bash_completion` for NVM, SDKMAN, etc.) **will completely break the bash tool** when sourced via the persistent environment file.
 
+  - type: com.docker.sandbox/long-running@1
   - type: com.docker.sandbox/lifecycle@1
     config:
       install:
@@ -84,3 +85,11 @@ capabilities:
             opencode service set env OPENCODE_API_KEY proxy-managed
           env: [MCP_GATEWAY_URL]
           user: agent
+        - command: echo 'export PATH="$HOME/.opencode/bin:$PATH"' >> /etc/sandbox-persistent.sh
+          user: agent
+      startup: # every boot — MUST tolerate re-running
+        - command: ["bash", "-c", "opencode2 serve --hostname 0.0.0.0 --port 44444"]
+          user: agent
+          background: true # true detaches
+          description: Run opencode background service as agent user
+      interactive: ["--server", "http://127.0.0.1:44444"] # argv tail for an interactive (TTY) session

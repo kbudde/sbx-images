@@ -14,8 +14,8 @@ squash-merge workflow); merge commits are ignored.
 
 - `type` (required): one of `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`,
   `build`, `ci`, `chore`, `revert`.
-- `scope` (optional): kit name (`opencode2`, `skills`, `ai-tools-mixin`, `go-mixin`) or
-  infra area (`ci`, `lint`, `scripts`, `docs`).
+- `scope` (optional): kit name (`opencode2`, `skills`, `ai-tools-mixin`, `go-mixin`,
+  `mise-mixin`) or infra area (`ci`, `lint`, `scripts`, `docs`).
 - `subject`: imperative, lowercase, no trailing period.
 
 ### Examples
