@@ -30,3 +30,22 @@ capabilities:
               cp -r /import/skills/* /home/agent/.config/opencode/
           description: Sync settings into the OpenCode config
           user: "1000"
+        - command:
+            - sh
+            - -c
+            - |
+              OKF_BASE='/home/kbudde/Projects/okf/'
+              grep -qxF "export OKF_BASE=${OKF_BASE}" /etc/sandbox-persistent.sh \
+                || echo "export OKF_BASE=${OKF_BASE}" >> /etc/sandbox-persistent.sh
+              sed -i "s|__OKF_BASE__|${OKF_BASE%/}|g" /home/agent/.config/opencode/agents/okf.md
+          description: Set OKF_BASE env var and substitute bundle path into okf agent
+          user: agent
+        - command:
+            - sh
+            - -c
+            - |
+              TOOLS_DIR=/home/agent/.config/opencode/tools
+              [ -x "$TOOLS_DIR/.venv/bin/python" ] || uv venv "$TOOLS_DIR/.venv"
+              uv pip install --python "$TOOLS_DIR/.venv/bin/python" "pyyaml>=6.0.3"
+          description: Provision PyYAML venv for the vendored OKF validator (tools/validate.py)
+          user: agent
