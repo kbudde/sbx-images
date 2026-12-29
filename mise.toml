@@ -18,7 +18,7 @@ node = "latest"
 yamllint = { version = "1.38.0", python = "3.14" }
 uv = "latest"
 lefthook = "latest"
-python = "3.14"
+python = "3.15"
 
 [env]
 REGISTRY = "docker.io"
